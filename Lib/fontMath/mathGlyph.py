@@ -660,6 +660,8 @@ def _pairComponents(components1, components2):
         baseGlyph = component1["baseGlyph"]
         identifier = component1["identifier"]
         match = None
+        if identifier is None:
+            continue  # Two absent identifiers are not a match.
         for component2 in components2:
             if component2["baseGlyph"] == baseGlyph and component2["identifier"] == identifier:
                 match = component2

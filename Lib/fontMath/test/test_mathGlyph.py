@@ -983,6 +983,35 @@ class PrivateFuncsTest(unittest.TestCase):
             ],
         )
 
+    def test_pairComponentsMissingIdentifier(self):
+        """Test that the order of components is preserved in the absence of
+        matching identifiers."""
+
+        name = "period"
+        t_top = (1, 0, 0, 1, 0, 234)
+        t_bot = (1, 0, 0, 1, 0, -123)
+        colon1 = [
+            {"baseGlyph": name, "transformation": t_top, "identifier": None},
+            {"baseGlyph": name, "transformation": t_bot, "identifier": "hello"},
+        ]
+        colon2 = [
+            {"baseGlyph": name, "transformation": t_top, "identifier": "world"},
+            {"baseGlyph": name, "transformation": t_bot, "identifier": None},
+        ]
+        self.assertEqual(
+            _pairComponents(colon1, colon2),
+            [
+                (
+                    {"baseGlyph": name, "transformation": t_top, "identifier": None},
+                    {"baseGlyph": name, "transformation": t_top, "identifier": "world"},
+                ),
+                (
+                    {"baseGlyph": name, "transformation": t_bot, "identifier": "hello"},
+                    {"baseGlyph": name, "transformation": t_bot, "identifier": None},
+                ),
+            ],
+        )
+
     def test_expandImage(self):
         self.assertEqual(
             _expandImage(None),
