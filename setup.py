@@ -8,13 +8,9 @@ pytest_runner = ['pytest_runner'] if needs_pytest else []
 needs_wheel = {'bdist_wheel'}.intersection(sys.argv)
 wheel = ['wheel'] if needs_wheel else []
 
-# with open('README.rst', 'r') as f:
-#     long_description = f.read()
-
 setup(
     name="fontMath",
     description="A set of objects for performing math operations on font data.",
-    # long_description=long_description,
     author="Tal Leming",
     author_email="tal@typesupply.com",
     url="https://github.com/robotools/fontMath",
@@ -37,7 +33,6 @@ setup(
     classifiers=[
         'Development Status :: 4 - Beta',
         'Intended Audience :: Developers',
-        'License :: OSI Approved :: MIT License',
         'Operating System :: OS Independent',
         'Programming Language :: Python',
         'Programming Language :: Python :: 3',
