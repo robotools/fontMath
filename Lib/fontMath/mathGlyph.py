@@ -174,6 +174,9 @@ class MathGlyph(object):
         copiedGlyph.width = func(self.width, otherGlyph.width)
         # height
         copiedGlyph.height = func(self.height, otherGlyph.height)
+        if "public.verticalOrigin" in self.lib and "public.verticalOrigin" in otherGlyph.lib:
+            copiedGlyph.lib["public.verticalOrigin"] = func(
+                self.lib["public.verticalOrigin"], otherGlyph.lib["public.verticalOrigin"])
         # contours
         copiedGlyph.contours = []
         if self.contours:
@@ -230,6 +233,8 @@ class MathGlyph(object):
         copiedGlyph.width = func(self.width, factor[0])
         # height
         copiedGlyph.height = func(self.height, factor[1])
+        if "public.verticalOrigin" in self.lib:
+            copiedGlyph.lib["public.verticalOrigin"] = func(self.lib["public.verticalOrigin"], factor[1])
         # contours
         copiedGlyph.contours = []
         if self.contours:
@@ -261,6 +266,8 @@ class MathGlyph(object):
         # misc
         copiedGlyph.width = _roundNumber(self.width, digits)
         copiedGlyph.height = _roundNumber(self.height, digits)
+        if "public.verticalOrigin" in self.lib:
+            copiedGlyph.lib["public.verticalOrigin"] = _roundNumber(self.lib["public.verticalOrigin"], digits)
         # contours
         copiedGlyph.contours = []
         if self.contours:
