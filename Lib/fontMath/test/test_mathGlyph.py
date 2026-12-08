@@ -72,6 +72,24 @@ class MathGlyphTest(unittest.TestCase):
         self.assertNotEqual(glyph1, glyph2)
         self.assertNotEqual(glyph1, 'foo')
 
+    def test_vertical_origin(self):
+        first = self._setupTestGlyph()
+        second = self._setupTestGlyph()
+        key = "public.verticalOrigin"
+        first.lib[key] = 700
+        second.lib[key] = 901
+        middle = first + (second - first) * (0.25, 0.5)
+        self.assertEqual(middle.lib[key], 800.5)
+        self.assertEqual((second / (2, 4)).lib[key], 225.25)
+        self.assertEqual(middle.round(1).lib[key], 800.5)
+        second.lib[key] = 901.126
+        self.assertEqual(second.round(2).lib[key], 901.13)
+        self.assertEqual(first.lib[key], 700)
+        del second.lib[key]
+        self.assertEqual((first + second).lib[key], 700)
+        self.assertNotIn(key, (second + first).lib)
+        self.assertNotIn(key, (second * 2).lib)
+
     def test_width_add(self):
         glyph1 = self._setupTestGlyph()
         glyph1.width = 1
