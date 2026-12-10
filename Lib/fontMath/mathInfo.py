@@ -12,10 +12,11 @@ class MathInfo(object):
         for attr in _infoAttrs.keys():
             if hasattr(infoObject, attr):
                 setattr(self, attr, getattr(infoObject, attr))
+        guidelines = getattr(infoObject, "guidelines", None)
         if isinstance(infoObject, MathInfo):
-            self.guidelines = [dict(guideline) for guideline in infoObject.guidelines]
-        elif infoObject.guidelines is not None:
-            self.guidelines = [_expandGuideline(guideline) for guideline in infoObject.guidelines]
+            self.guidelines = [dict(guideline) for guideline in guidelines]
+        elif guidelines is not None:
+            self.guidelines = [_expandGuideline(guideline) for guideline in guidelines]
         else:
             self.guidelines = []
 

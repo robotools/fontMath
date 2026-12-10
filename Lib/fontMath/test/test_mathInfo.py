@@ -9,6 +9,11 @@ class MathInfoTest(unittest.TestCase):
         unittest.TestCase.__init__(self, methodName)
         self.maxDiff = None
 
+    def test_info_without_guidelines(self):
+        info = MathInfo(_TestInfoObject({"unitsPerEm": 1000}))
+        self.assertEqual(info.unitsPerEm, 1000)
+        self.assertEqual(info.guidelines, [])
+
     def test_add(self):
         info1 = MathInfo(_TestInfoObject())
         info2 = MathInfo(_TestInfoObject())
