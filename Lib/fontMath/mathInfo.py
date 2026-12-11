@@ -147,7 +147,9 @@ class MathInfo(object):
         return [func(i, factor) for i in v]
 
     def _processMathTwoAngle(self, angle, factor, func):
-        return factorAngle(angle, factor, func)
+        # A zero slant delta stays zero even when the x factor reverses direction.
+        scaled = factorAngle(angle, factor, func)
+        return 0 if angle == 0 else scaled
 
     # special attributes
 
