@@ -115,6 +115,16 @@ class MathInfoTest(unittest.TestCase):
         info2 = info1 * (2.5, 5)
         self.assertEqual(round(info2.italicAngle), 19)
 
+    def test_anisotropic_interpolation_with_equal_angles(self):
+        info = MathInfo(_TestInfoObject())
+        info.italicAngle = 0
+        info.postscriptSlantAngle = -12
+        delta = info - info
+        result = info + delta * (-0.21, -0.386)
+        self.assertEqual(result.italicAngle, 0)
+        self.assertEqual(result.postscriptSlantAngle, -12)
+        self.assertEqual((delta / (-0.21, -0.386)).italicAngle, 0)
+
     def test_mul_data_subset(self):
         info1 = MathInfo(_TestInfoObject(_testDataSubset))
         info2 = info1 * 2.5
