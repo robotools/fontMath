@@ -31,6 +31,19 @@ class MathGlyphTest(unittest.TestCase):
         glyph.height = 0
         return glyph
 
+    def test_getPointPen_respects_strict(self):
+        for strict, expected in ((True, ["line"] * 3),
+                                 (False, ["curve", None, None] * 3)):
+            with self.subTest(strict=strict):
+                glyph = MathGlyph(None, strict=strict)
+                pen = glyph.getPointPen()
+                pen.beginPath()
+                for pt in [(0, 0), (100, 0), (50, 100)]:
+                    pen.addPoint(pt, "line")
+                pen.endPath()
+                points = glyph.contours[0]["points"]
+                self.assertEqual([p[0] for p in points], expected)
+
     def test__eq__(self):
         glyph1 = self._setupTestGlyph()
         glyph2 = self._setupTestGlyph()
