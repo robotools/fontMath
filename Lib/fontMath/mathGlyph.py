@@ -290,7 +290,7 @@ class MathGlyph(object):
 
     def getPointPen(self):
         """get a point pen for drawing to this object"""
-        return MathGlyphPen(self)
+        return MathGlyphPen(self, strict=self.strict)
 
     def drawPoints(self, pointPen, filterRedundantPoints=False):
         """draw self using pointPen"""
